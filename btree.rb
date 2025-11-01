@@ -12,39 +12,29 @@ class Node
 
   def add(value)
     if leaf?
-      keys << value
-      keys.sort!
+      add_value_to_leaf(value)
     else
-      i = index_for_value(value)
-
-      split_key, split_children = children[i].add(value)
-
-      if split_key
-        keys << split_key
-        keys.sort!
-        children.fill(split_children, i, 1).flatten!
-
-        split_key = nil
-        split_children = nil
-
-      end
+      add_value_child(value)
     end
 
     if keys.size > max_keys
-      split_children = []
+      # Too many keys, split the node
 
+      split_children = []
       split_children << split_left_child
       split_children << split_right_child
 
-      split_key = keys[max_keys / 2]
+      middle_key = keys[max_keys / 2]
 
       if root?
-        @keys = [split_key]
+        @keys = [middle_key]
         @children = split_children
       end
-    end
 
-    [split_key, split_children]
+      Result.new(true, middle_key, split_children)
+    else
+      Result.new(false, nil, [])
+    end
   end
 
   private
@@ -57,12 +47,29 @@ class Node
     children.size == 0
   end
 
-  def index_for_value(value)
-      keys.each_with_index do |key, i|
-        return i if value < key
-      end
+  def add_value_to_leaf(value)
+    keys << value
+    keys.sort!
+  end
 
-      keys.size
+  def add_value_child(value)
+    i = index_for_value(value)
+
+    result = children[i].add(value)
+
+    if result.split?
+      keys << result.middle_key
+      keys.sort!
+      children.fill(result.children, i, 1).flatten!
+    end
+  end
+
+  def index_for_value(value)
+    keys.each_with_index do |key, i|
+      return i if value < key
+    end
+
+    keys.size
   end
 
   def split_left_child
@@ -77,6 +84,7 @@ class Node
     right_child.keys = keys[(max_keys / 2 + 1)..-1]
     right_child.children = children[(children.size / 2)..-1] || []
     right_child
-
   end
+
+  Result = Struct.new('Result', :split?, :middle_key, :children)
 end
