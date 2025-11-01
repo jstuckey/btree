@@ -107,7 +107,7 @@ class TestNode < Minitest::Test
     assert_equal [15, 16], root.children[1].children[2].keys
   end
 
-  def test_split_child_max_3
+  def test_split_child_three_max_keys
     root = Node.new(max_keys: 3, root: true)
 
     7.times { |i| root.add(i) }
@@ -119,7 +119,7 @@ class TestNode < Minitest::Test
     assert_equal [4, 5, 6], root.children[2].keys
   end
 
-  def test_split_root_max_3
+  def test_split_root_three_max_keys
     root = Node.new(max_keys: 3, root: true)
 
     10.times { |i| root.add(i) }
