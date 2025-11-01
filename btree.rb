@@ -84,8 +84,8 @@ class Node
 
   def split_right_child
     right_child = Node.new(max_keys: max_keys)
-    right_child.keys = keys[(max_keys / 2 + 1)..-1]
-    right_child.children = children[(children.size / 2)..-1] || []
+    right_child.keys = keys[(max_keys / 2 + 1)..]
+    right_child.children = children[(children.size / 2)..] || []
     right_child
   end
 
