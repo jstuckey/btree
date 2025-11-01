@@ -1,3 +1,6 @@
 source "https://rubygems.org"
 
-gem "pry-nav"
+group :development do
+  gem "pry-nav"
+  gem "rubocop"
+end
