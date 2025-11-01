@@ -47,7 +47,7 @@ class Node
   end
 
   def leaf?
-    children.size == 0
+    children.empty?
   end
 
   def add_value_to_leaf(value)
