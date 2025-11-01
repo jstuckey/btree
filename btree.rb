@@ -2,6 +2,9 @@
 
 require 'pry-nav'
 
+# A b-tree node
+# Maintains a list of keys up to a max size
+# Will split into left and right nodes if number of keys exceeds maximum
 class Node
   attr_reader :max_keys
   attr_accessor :keys, :children
