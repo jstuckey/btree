@@ -3,7 +3,8 @@
 require 'minitest/autorun'
 require_relative 'btree'
 
-class TestBtree < Minitest::Test
+# Tests for the b-tree node
+class TestNode < Minitest::Test
   def test_one_key
     root = Node.new(max_keys: 4, root: true)
     root.add(1)
