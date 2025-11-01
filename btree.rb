@@ -60,11 +60,11 @@ class Node
 
     result = children[i].add(value)
 
-    if result.split?
-      keys << result.middle_key
-      keys.sort!
-      children.fill(result.children, i, 1).flatten!
-    end
+    return unless result.split?
+
+    keys << result.middle_key
+    keys.sort!
+    children.fill(result.children, i, 1).flatten!
   end
 
   def index_for_value(value)
