@@ -1,6 +1,6 @@
-source "https://rubygems.org"
+source 'https://rubygems.org'
 
 group :development do
-  gem "pry-nav"
-  gem "rubocop"
+  gem 'pry-nav'
+  gem 'rubocop'
 end

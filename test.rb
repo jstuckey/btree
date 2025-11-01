@@ -1,5 +1,5 @@
-require "minitest/autorun"
-require_relative "btree"
+require 'minitest/autorun'
+require_relative 'btree'
 
 class TestBtree < Minitest::Test
   def test_one_key
