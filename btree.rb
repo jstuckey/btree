@@ -25,19 +25,7 @@ class Node
 
     if keys.size > max_keys
       # Too many keys, split the node
-
-      split_children = []
-      split_children << split_left_child
-      split_children << split_right_child
-
-      middle_key = keys[max_keys / 2]
-
-      if root?
-        @keys = [middle_key]
-        @children = split_children
-      end
-
-      Result.new(true, middle_key, split_children)
+      split
     else
       Result.new(false, nil, [])
     end
@@ -76,6 +64,21 @@ class Node
     end
 
     keys.size
+  end
+
+  def split
+    split_children = []
+    split_children << split_left_child
+    split_children << split_right_child
+
+    middle_key = keys[max_keys / 2]
+
+    if root?
+      @keys = [middle_key]
+      @children = split_children
+    end
+
+    Result.new(true, middle_key, split_children)
   end
 
   def split_left_child
