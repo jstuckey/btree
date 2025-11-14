@@ -18,9 +18,9 @@ class Node
 
   def add(value)
     if leaf?
-      add_value_to_leaf(value)
+      add_value_to_self(value)
     else
-      add_value_child(value)
+      add_value_to_child(value)
     end
 
     if keys.size > max_keys
@@ -53,12 +53,12 @@ class Node
     children.empty?
   end
 
-  def add_value_to_leaf(value)
+  def add_value_to_self(value)
     keys << value
     keys.sort!
   end
 
-  def add_value_child(value)
+  def add_value_to_child(value)
     i = index_for_value(value)
 
     result = children[i].add(value)
